@@ -1,0 +1,22 @@
+[package]
+name = "pathfinder-client"
+version = "0.1.0"
+description = "Pathfinder AI DM Desktop Client"
+authors = ["Stefan"]
+edition = "2021"
+
+[lib]
+name = "pathfinder_client_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-store = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }
+futures-util = "0.3"

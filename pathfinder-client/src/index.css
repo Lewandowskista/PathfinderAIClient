@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0a0e17;
+  --color-bg-secondary: #0f1520;
+  --color-bg-panel: #141b2a;
+  --color-bg-elevated: #1a2236;
+  --color-accent-green: #00ff88;
+  --color-accent-green-dim: #00cc6a;
+  --color-accent-amber: #ffaa00;
+  --color-accent-amber-dim: #cc8800;
+  --color-accent-purple: #aa66ff;
+  --color-accent-red: #ff4455;
+  --color-border-subtle: #1a2a3a;
+  --color-border-glow: #203040;
+  --color-text-primary: #c8d8e8;
+  --color-text-dim: #6a7a8a;
+  --color-text-muted: #3a4a5a;
+  --font-family-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0a0e17;
+  color: #c8d8e8;
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+  color-scheme: dark;
+  overflow: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0e17;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a2a3a;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00ff88;
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 255, 136, 0.2);
+  color: #00ff88;
+}
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fade-in 0.2s ease-out both;
+}
+
+/* ── Scanlines overlay ───────────────────────────────────────────────────── */
+.scanlines {
+  position: relative;
+}
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.025) 3px,
+    rgba(0, 0, 0, 0.025) 4px
+  );
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ── Panel borders ───────────────────────────────────────────────────────── */
+.panel-glow {
+  border: 1px solid #1a2a3a;
+  box-shadow:
+    0 0 20px rgba(0, 255, 136, 0.04),
+    inset 0 0 40px rgba(0, 0, 0, 0.15);
+}
+
+.panel-glow-amber {
+  border: 1px solid #1a2a3a;
+  box-shadow:
+    0 0 20px rgba(255, 170, 0, 0.05),
+    inset 0 0 40px rgba(0, 0, 0, 0.15);
+}
+
+.panel-glow-active {
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  box-shadow:
+    0 0 20px rgba(0, 255, 136, 0.12),
+    inset 0 0 30px rgba(0, 255, 136, 0.03);
+}
+
+/* ── Input focus ring ────────────────────────────────────────────────────── */
+input:focus, textarea:focus {
+  outline: none;
+}
+
+/* ── Slider thumb style ──────────────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 4px;
+  background: #1a2a3a;
+  border-radius: 2px;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #00ff88;
+  border-radius: 2px;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+}
